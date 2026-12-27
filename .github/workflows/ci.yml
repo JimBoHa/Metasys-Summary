@@ -18,8 +18,11 @@ jobs:
   verify:
     name: Verify on macOS
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
+      # Avoid emitting large debug symbols for the bundled DuckDB build.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_TERM_COLOR: always
       DUCKDB_DOWNLOAD_LIB: "1"
       RUST_BACKTRACE: "1"
